@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { Playfair_Display, Crimson_Pro, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -50,6 +51,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${playfair.variable} ${crimson.variable} ${ibmMono.variable}`}>
         {children}
+        {/* Cookie-free visit counter (Vercel Web Analytics): no cookies, no personal data. */}
+        <Analytics />
       </body>
     </html>
   )
