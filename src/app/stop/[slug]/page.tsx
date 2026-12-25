@@ -186,10 +186,10 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
             </div>
 
             <p className="font-serif text-lg font-bold text-[#0d1f3c]">
-              {shop.stamp.welcomeLine}
+              {shop.stamp?.welcomeLine}
             </p>
             <p className="font-serif italic text-sm text-[#1a3560] mt-1 leading-relaxed">
-              {shop.stamp.subLine}
+              {shop.stamp?.subLine}
             </p>
 
             {stamps[slug] && (
@@ -243,7 +243,8 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
           </div>
         )}
 
-        {/* HOURS */}
+        {/* HOURS (some stops, like bonus stops, carry no hours yet) */}
+        {shop.hours && (
         <div className="mt-6">
           <div className="flex items-center gap-3 mb-3">
             <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-60 uppercase">
@@ -286,6 +287,7 @@ export default function StopPage({ params }: { params: Promise<{ slug: string }>
             </p>
           )}
         </div>
+        )}
 
         {/* PARKING */}
         {shop.story.parkingNote && (
