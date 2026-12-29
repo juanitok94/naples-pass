@@ -8,7 +8,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#f5f0e8] text-[#0d1f3c]">
 
       {/* HEADER */}
-      <div className="bg-[#0d1f3c] px-6 py-10 text-center border-b-4 border-[#c9a060]">
+      <div className="bg-[#0d1f3c] px-6 py-6 text-center border-b-4 border-[#c9a060]">
         <p className="text-[#c9a060] text-xs tracking-[0.3em] uppercase mb-2 font-mono">
           A STROLLING GUIDE
         </p>
@@ -22,13 +22,13 @@ export default function Home() {
           The pier has been rebuilt five times. The sixth is in progress.
           Stroll the corridor in the meantime.
         </p>
-        <div className="mt-6 max-w-sm mx-auto overflow-hidden rounded-sm">
+        <div className="mt-4 max-w-sm mx-auto overflow-hidden rounded-sm">
           <Image
             src="/opengraph-image.jpg"
             alt="Naples, Florida"
             width={1200}
             height={630}
-            className="w-full opacity-80"
+            className="w-full h-28 object-cover opacity-80"
             priority
           />
         </div>
@@ -37,7 +37,7 @@ export default function Home() {
       <SaturdayBanner />
 
       {/* THE ROUTE + DINING: first, so a tap pays off right away */}
-      <div className="pt-8">
+      <div className="pt-6">
         <RouteFilter />
       </div>
 
