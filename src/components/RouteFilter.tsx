@@ -12,11 +12,17 @@ const allCoreStops = shops
 
 const allDirectoryStops = shops.filter(s => s.passportType === 'directory')
 
+// Show-night walk in the Design District (not passport stops)
+const districtStops = shops
+  .filter(s => s.passportType === 'district' && typeof s.curtainUp === 'number')
+  .sort((a, b) => a.curtainUp - b.curtainUp)
+
 const PILLS = [
   { id: 'morning', label: 'Morning', icon: '☀️' },
   { id: 'lunch',   label: 'Lunch',   icon: '🍽' },
   { id: 'dinner',  label: 'Dinner',  icon: '🌙' },
   { id: 'dessert', label: 'Dessert', icon: '🍦' },
+  { id: 'district', label: 'Design District', icon: '🎭' },
 ]
 
 export default function RouteFilter() {
@@ -26,12 +32,17 @@ export default function RouteFilter() {
     if (new Date().getHours() >= 18) setActiveFilter('dinner')
   }, [])
 
+  const showDistrict = activeFilter === 'district'
+
   const filteredCore = useMemo(
-    () => allCoreStops.filter(s => s.mealtime?.includes(activeFilter)),
+    () => activeFilter === 'district'
+      ? districtStops
+      : allCoreStops.filter(s => s.mealtime?.includes(activeFilter)),
     [activeFilter]
   )
 
   const sectionLabel = useMemo(() => {
+    if (activeFilter === 'district') return 'SHOW NIGHT — DINNER, A DRINK, CURTAIN UP'
     if (activeFilter === 'morning') return 'MORNING — FIFTH AVENUE + THIRD STREET'
     return 'EVENING — FIFTH AVENUE'
   }, [activeFilter])
@@ -51,7 +62,7 @@ export default function RouteFilter() {
                      text-white text-xs font-mono font-bold flex-shrink-0"
           style={{ backgroundColor: shop.selloColor || '#1a3560' }}
         >
-          {shop.passportStop ?? '✦'}
+          {shop.passportStop ?? shop.curtainUp ?? '✦'}
         </span>
         <div className="flex-1 min-w-0">
           <p className="font-serif font-bold text-[#0d1f3c] text-base truncate">{shop.name}</p>
@@ -127,6 +138,16 @@ export default function RouteFilter() {
             {filteredCore.map(s => stopCard(s, true))}
           </div>
         </>
+      )}
+
+      {showDistrict && (
+        <Link
+          href="/design-district"
+          className="inline-flex min-h-11 items-center font-mono text-xs tracking-widest uppercase
+                     text-[#1a3560] underline underline-offset-4"
+        >
+          Everything in the Design District ›
+        </Link>
       )}
 
       {/* Empty core state */}

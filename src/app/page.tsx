@@ -36,17 +36,20 @@ export default function Home() {
 
       <SaturdayBanner />
 
-      {/* INTRO */}
-      <div className="max-w-2xl mx-auto px-6 py-10">
-        <p className="font-serif text-lg leading-relaxed text-[#0d1f3c]">
-          Five morning stops. Five evening stops. All on two blocks of
-          Old Naples. Stroll Fifth Avenue South and Third Street South.
-          Start with coffee and a scone. Come back for dinner.
+      {/* THE ROUTE + DINING: first, so a tap pays off right away */}
+      <div className="pt-8">
+        <RouteFilter />
+      </div>
+
+      {/* OPTIONAL: passport and map, then the intro */}
+      <div className="max-w-2xl mx-auto px-6 pt-2 pb-10">
+        <p className="font-serif text-lg text-center text-[#0d1f3c]">
+          Want to keep track? Collect a stamp at each stop. No sign-up.
         </p>
 
         <Link
           href="/passport"
-          className="block w-full mt-8 py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center
+          className="block w-full mt-4 py-4 bg-[#0d1f3c] text-[#f5f0e8] text-center
                      font-mono text-sm tracking-widest uppercase rounded-sm
                      shadow-[3px_3px_0_#c9a060] hover:translate-x-[-1px]
                      hover:translate-y-[-1px] hover:shadow-[4px_4px_0_#c9a060]
@@ -63,6 +66,12 @@ export default function Home() {
         >
           Explore the Map
         </Link>
+
+        <p className="font-serif text-lg leading-relaxed text-[#0d1f3c] mt-10">
+          Five morning stops. Five evening stops. All on two blocks of
+          Old Naples. Stroll Fifth Avenue South and Third Street South.
+          Start with coffee and a scone. Come back for dinner.
+        </p>
 
         <p className="font-mono text-[10px] tracking-widest text-[#1a3560] opacity-40
                       uppercase text-center mt-8">
@@ -89,32 +98,6 @@ export default function Home() {
             through October — but it never takes a Saturday off.
           </p>
         </div>
-      </div>
-
-      {/* THE ROUTE + DINING — self-contained client component */}
-      <RouteFilter />
-
-      {/* DESIGN DISTRICT: the Curtain Up pre-show walk lives on its own page */}
-      <div className="max-w-2xl mx-auto px-6 pb-10">
-        <Link
-          href="/design-district"
-          className="block p-6 bg-white/70 border border-[#1a3560]/20 rounded-sm
-                     shadow-[3px_3px_0_#c9a060] hover:-translate-y-0.5 transition-all group"
-        >
-          <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#7d5f24] mb-1">
-            Show night
-          </p>
-          <p className="font-serif text-xl font-bold text-[#0d1f3c]">
-            The Design District: Curtain Up
-          </p>
-          <p className="font-serif italic text-sm text-[#1a3560] mt-1">
-            Dinner, a drink and Gulfshore Playhouse, three stops east of Tamiami Trail.
-          </p>
-          <span className="font-mono text-[10px] tracking-widest uppercase text-[#1a3560] opacity-60
-                           group-hover:opacity-90 mt-3 inline-block">
-            See the walk ›
-          </span>
-        </Link>
       </div>
 
       {/* FOOTER */}
