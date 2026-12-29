@@ -117,7 +117,7 @@ export default function RouteFilter() {
                 transition-all border
                 ${active
                   ? 'bg-[#0d1f3c] text-[#c9a060] border-[#0d1f3c]'
-                  : 'bg-transparent border-[#1a3560]/20 text-[#1a3560] opacity-50 hover:opacity-80'
+                  : 'bg-white/70 border-[#1a3560]/40 text-[#1a3560] hover:border-[#1a3560]'
                 }
               `}
             >
