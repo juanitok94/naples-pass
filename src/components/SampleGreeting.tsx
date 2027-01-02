@@ -27,7 +27,7 @@ export default function SampleGreeting() {
   return (
     <div
       role="region"
-      aria-label="Who made this sample"
+      aria-label="Who made this map"
       className={`fixed left-3 right-3 top-3 z-50 mx-auto max-w-[480px] rounded-md border-t-[5px] border-[#ef9d3c]
                   bg-[#faf7f2] px-4 pt-6 pb-4 text-center text-[#14233d] shadow-2xl
                   transition-all duration-500 motion-reduce:transition-none
